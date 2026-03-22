@@ -67,6 +67,9 @@ const Navbar = () => {
                     <motion.button
                         className="md:hidden p-2 relative z-30"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-expanded={isMobileMenuOpen}
+                        aria-controls="mobile-menu"
+                        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                         whileHover={{ scale: 1.1, rotate: 2 }}
                         whileTap={{ scale: 0.9 }}
                         transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -79,6 +82,7 @@ const Navbar = () => {
                 <AnimatePresence>
                     {isMobileMenuOpen && (
                         <motion.div
+                            id="mobile-menu"
                             initial={{ opacity: 0, height: 0, y: -10 }}
                             animate={{ opacity: 1, height: "auto", y: 0 }}
                             exit={{ opacity: 0, height: 0, y: -10 }}
