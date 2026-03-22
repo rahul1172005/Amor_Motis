@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050510" />
+      <stop offset="100%" stop-color="#0a0a2a" />
+    </linearGradient>
+
+    <!-- Glowing Lines (Connections) -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Star Particle -->
+    <radialGradient id="star" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+
+    <style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes pulse-cyan {
+        0%, 100% { fill: rgba(0, 255, 255, 0.4); }
+        50% { fill: rgba(0, 255, 255, 0.8); }
+      }
+      @keyframes pulse-purple {
+        0%, 100% { fill: rgba(188, 19, 254, 0.4); }
+        50% { fill: rgba(188, 19, 254, 0.8); }
+      }
+      @keyframes pulse-gold {
+        0%, 100% { fill: rgba(255, 215, 0, 0.4); }
+        50% { fill: rgba(255, 215, 0, 0.8); }
+      }
+      @keyframes pulse-green {
+        0%, 100% { fill: rgba(0, 255, 128, 0.4); }
+        50% { fill: rgba(0, 255, 128, 0.8); }
+      }
+      @keyframes pulse-red {
+        0%, 100% { fill: rgba(255, 50, 50, 0.4); }
+        50% { fill: rgba(255, 50, 50, 0.8); }
+      }
+      @keyframes blink {
+        0%, 96%, 100% { opacity: 1; }
+        98% { opacity: 0; }
+      }
+      @keyframes dash {
+        to { stroke-dashoffset: -400; }
+      }
+      @keyframes drone-move {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(200px, -50px); }
+        50% { transform: translate(400px, 20px); }
+        75% { transform: translate(800px, -80px); }
+        100% { transform: translate(1300px, -20px); }
+      }
+      .bg { fill: url(#bg); }
+      .text-title { font-family: 'Courier New', monospace; font-size: 32px; font-weight: bold; fill: #fff; filter: url(#glow); }
+      .text-subtitle { font-family: 'Arial', sans-serif; font-size: 14px; fill: #8892b0; letter-spacing: 2px; }
+
+      /* Neon Gradients for Buildings */
+      .bldg-core { fill: #111122; stroke: #00ffff; stroke-width: 2; }
+      .bldg-ai { fill: #111122; stroke: #bc13fe; stroke-width: 2; }
+      .bldg-cyber { fill: #111122; stroke: #ff3232; stroke-width: 2; }
+      .bldg-web { fill: #111122; stroke: #00ff80; stroke-width: 2; }
+      .bldg-hw { fill: #111122; stroke: #ffd700; stroke-width: 2; }
+      .bldg-zap { fill: #111122; stroke: #ff00ff; stroke-width: 2; }
+
+      /* Windows */
+      .win-core { animation: pulse-cyan 3s infinite alternate; }
+      .win-ai { animation: pulse-purple 4s infinite alternate; }
+      .win-cyber { animation: pulse-red 2.5s infinite alternate; }
+      .win-web { animation: pulse-green 3.5s infinite alternate; }
+      .win-hw { animation: pulse-gold 5s infinite alternate; }
+      .win-zap { animation: pulse-purple 3s infinite alternate; }
+
+      .connection-line {
+        fill: none;
+        stroke: #00ffff;
+        stroke-width: 2;
+        stroke-dasharray: 10, 10;
+        animation: dash 20s linear infinite;
+        filter: url(#glow);
+        opacity: 0.5;
+      }
+      .drone {
+        animation: drone-move 15s linear infinite;
+        fill: #00ffff;
+        filter: url(#glow-strong);
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" class="bg" />
+
+  <!-- Stars / Particles -->
+  <g opacity="0.6">
+    <circle cx="100" cy="50" r="2" fill="url(#star)" animation="blink 4s infinite" />
+    <circle cx="300" cy="150" r="1.5" fill="url(#star)" animation="blink 3s infinite" />
+    <circle cx="500" cy="80" r="2.5" fill="url(#star)" animation="blink 5s infinite" />
+    <circle cx="800" cy="120" r="1" fill="url(#star)" animation="blink 2s infinite" />
+    <circle cx="1000" cy="60" r="2" fill="url(#star)" animation="blink 6s infinite" />
+    <circle cx="1150" cy="180" r="1.5" fill="url(#star)" animation="blink 4s infinite" />
+  </g>
+
+  <!-- Connection Data Streams (Bridges between buildings) -->
+  <path d="M 150 250 Q 350 150 550 200 T 850 150 T 1050 250" class="connection-line" />
+  <path d="M 250 300 Q 400 200 600 280 T 950 220" class="connection-line" stroke="#bc13fe" />
+
+  <!-- Skyline Group -->
+  <g transform="translate(0, 100)">
+
+    <!-- 1. Web Dev District (Far Left) -->
+    <g transform="translate(100, 150)">
+      <rect x="0" y="0" width="80" height="150" class="bldg-web" />
+      <rect x="10" y="-30" width="60" height="30" class="bldg-web" />
+      <!-- Windows -->
+      <g class="win-web">
+        <rect x="15" y="20" width="10" height="20" />
+        <rect x="35" y="20" width="10" height="20" />
+        <rect x="55" y="20" width="10" height="20" />
+        <rect x="15" y="60" width="10" height="20" />
+        <rect x="55" y="60" width="10" height="20" />
+        <rect x="35" y="100" width="10" height="20" />
+      </g>
+      <text x="40" y="-50" font-family="Arial" font-size="12" fill="#00ff80" text-anchor="middle" filter="url(#glow)">WEB TOWER</text>
+    </g>
+
+    <!-- 2. AI District (Left Mid) -->
+    <g transform="translate(250, 50)">
+      <polygon points="0,250 40,0 80,0 120,250" class="bldg-ai" />
+      <rect x="40" y="-40" width="40" height="40" class="bldg-ai" />
+      <!-- Windows -->
+      <g class="win-ai">
+        <circle cx="60" cy="40" r="8" />
+        <circle cx="60" cy="90" r="12" />
+        <circle cx="45" cy="140" r="8" />
+        <circle cx="75" cy="140" r="8" />
+        <circle cx="60" cy="190" r="15" />
+      </g>
+      <text x="60" y="-60" font-family="Arial" font-size="12" fill="#bc13fe" text-anchor="middle" filter="url(#glow)">AI LAB</text>
+    </g>
+
+    <!-- 3. Rahul Tech City Core (Center - Tallest) -->
+    <g transform="translate(450, -50)">
+      <rect x="20" y="0" width="160" height="350" class="bldg-core" />
+      <polygon points="20,0 100,-80 180,0" class="bldg-core" />
+      <circle cx="100" cy="-80" r="10" fill="#00ffff" filter="url(#glow-strong)" style="animation: blink 2s infinite;" />
+      <!-- Windows -->
+      <g class="win-core">
+        <rect x="40" y="40" width="20" height="40" />
+        <rect x="80" y="40" width="40" height="40" />
+        <rect x="140" y="40" width="20" height="40" />
+
+        <rect x="40" y="120" width="120" height="10" />
+        <rect x="40" y="150" width="120" height="10" />
+        <rect x="40" y="180" width="120" height="10" />
+
+        <rect x="60" y="240" width="30" height="60" />
+        <rect x="110" y="240" width="30" height="60" />
+      </g>
+      <text x="100" y="-110" font-family="Courier New" font-size="16" font-weight="bold" fill="#00ffff" text-anchor="middle" filter="url(#glow)">RAHUL TECH CITY CORE</text>
+    </g>
+
+    <!-- 4. Cybersecurity District (Right Mid) -->
+    <g transform="translate(700, 100)">
+      <path d="M 0 200 L 20 0 L 80 0 L 100 200 Z" class="bldg-cyber" />
+      <rect x="20" y="40" width="60" height="20" class="bldg-cyber" />
+      <rect x="20" y="80" width="60" height="20" class="bldg-cyber" />
+      <rect x="20" y="120" width="60" height="20" class="bldg-cyber" />
+      <!-- Windows -->
+      <g class="win-cyber">
+        <rect x="30" y="45" width="40" height="10" />
+        <rect x="30" y="85" width="40" height="10" />
+        <rect x="30" y="125" width="40" height="10" />
+        <circle cx="50" cy="170" r="10" />
+      </g>
+      <text x="50" y="-20" font-family="Arial" font-size="12" fill="#ff3232" text-anchor="middle" filter="url(#glow)">SEC-OPS</text>
+    </g>
+
+    <!-- 5. Zapsters HQ (Far Right) -->
+    <g transform="translate(880, 70)">
+      <rect x="0" y="0" width="90" height="230" class="bldg-zap" />
+      <polygon points="-10,50 100,50 90,0 0,0" fill="#221133" stroke="#ff00ff" stroke-width="2" />
+      <!-- Windows -->
+      <g class="win-zap">
+        <rect x="15" y="80" width="20" height="20" />
+        <rect x="55" y="80" width="20" height="20" />
+        <rect x="15" y="130" width="20" height="20" />
+        <rect x="55" y="130" width="20" height="20" />
+        <rect x="15" y="180" width="60" height="20" />
+      </g>
+      <text x="45" y="-30" font-family="Arial" font-size="12" fill="#ff00ff" text-anchor="middle" filter="url(#glow)">ZAPSTERS HQ</text>
+    </g>
+
+    <!-- 6. Hardware Lab (Edge Right) -->
+    <g transform="translate(1040, 180)">
+      <path d="M 0 120 L 0 40 Q 40 0 80 40 L 80 120 Z" class="bldg-hw" />
+      <!-- Windows -->
+      <g class="win-hw">
+        <circle cx="40" cy="50" r="15" />
+        <rect x="20" y="80" width="40" height="10" />
+      </g>
+      <text x="40" y="-20" font-family="Arial" font-size="12" fill="#ffd700" text-anchor="middle" filter="url(#glow)">HW LAB</text>
+    </g>
+
+  </g>
+
+  <!-- Animated Drones -->
+  <g class="drone" transform="translate(-50, 200)">
+    <ellipse cx="0" cy="0" rx="6" ry="3" />
+    <circle cx="0" cy="0" r="2" fill="#fff" />
+  </g>
+
+  <g class="drone" style="animation-delay: -7s;" transform="translate(-50, 100)">
+    <ellipse cx="0" cy="0" rx="8" ry="4" fill="#bc13fe" filter="url(#glow)" />
+    <circle cx="0" cy="0" r="2" fill="#fff" />
+  </g>
+
+  <!-- Ground Line / City Base -->
+  <rect x="0" y="380" width="1200" height="20" fill="#000" />
+  <line x1="0" y1="380" x2="1200" y2="380" stroke="#00ffff" stroke-width="2" filter="url(#glow)" />
+
+  <!-- Titles -->
+  <text x="600" y="50" class="text-title" text-anchor="middle">RAHUL TECH CITY</text>
+  <text x="600" y="80" class="text-subtitle" text-anchor="middle">A VIRTUAL METROPOLIS OF EXPERTISE & INNOVATION</text>
+
+</svg>
