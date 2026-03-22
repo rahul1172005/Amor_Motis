@@ -1,0 +1,3 @@
+## 2024-05-18 - Mobile Menu Navigation Accessibility
+**Learning:** Found a common pattern where mobile hamburger menus in Next.js + Tailwind lack basic ARIA semantics, making them invisible to screen readers since they rely solely on icon elements (`lucide-react` icons).
+**Action:** Always verify that mobile toggle buttons have an `aria-label` (dynamic based on state like "Open/Close menu"), `aria-expanded` properly bound to the open state, and `aria-controls` linked to an `id` on the actual mobile menu container element.
