@@ -1,0 +1,3 @@
+## 2026-03-30 - Framer Motion Keyboard Accessibility
+**Learning:** Interactive Framer Motion components (`<motion.button>`, `<motion.a>`) in this project are losing their default browser focus outlines, making keyboard navigation inaccessible. This affects multiple components across the application.
+**Action:** Always explicitly apply Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color] rounded-[size]`) and standard ARIA attributes (e.g., `aria-label`, `aria-expanded`) to all interactive `<motion.*>` components to ensure keyboard accessibility is maintained.
