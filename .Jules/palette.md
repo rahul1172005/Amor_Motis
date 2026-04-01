@@ -1,0 +1,3 @@
+## 2026-04-01 - Dynamic ARIA Labels in Framer Motion Menus
+**Learning:** When using Framer Motion for interactive UI components (like a mobile menu toggle), standard focus styles are often stripped, requiring explicit re-application (e.g., `focus-visible:ring-2`). Additionally, mobile menu buttons require dynamic `aria-label` updates based on the current state (open vs. closed) to provide accurate context to screen reader users, rather than a static label.
+**Action:** When implementing interactive toggles with Framer Motion, always define explicit `focus-visible` Tailwind utilities, and use state-dependent ternary operations for `aria-label` alongside `aria-expanded` and `aria-controls`.
