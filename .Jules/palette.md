@@ -1,0 +1,3 @@
+## 2025-04-05 - Added ARIA Label and Focus State to Navbar Mobile Menu Button
+**Learning:** Found that the `motion.button` from `framer-motion` for toggling the mobile menu was missing `aria-label` and `focus-visible` states, a common pattern that reduces accessibility for icon-only buttons.
+**Action:** Always add `aria-label` to icon-only buttons like `<Menu />` or `<X />` and apply `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black` (or contextual focus styling) to custom buttons or `motion.button` instances.
