@@ -1,0 +1,3 @@
+## 2025-04-06 - Framer Motion Mobile Menus and Accessibility
+**Learning:** Using Framer Motion's `<motion.button>` and `<motion.div>` for interactive components like a mobile menu toggle strips native keyboard focus outlines, making keyboard navigation difficult. Furthermore, icon-only toggle buttons need dynamic ARIA states (`aria-expanded`) and labels (`aria-label`) that reflect the open/closed state.
+**Action:** Always explicitly apply Tailwind focus utilities (`focus-visible:outline-none focus-visible:ring-2`) on interactive Framer Motion components. Ensure mobile menu toggles connect to their content with `aria-controls`, `aria-expanded`, and properly hide decorative icons (`Menu`, `X`) from screen readers with `aria-hidden="true"`.
