@@ -1,0 +1,3 @@
+## 2024-05-18 - Framer Motion Default Focus Styles Lost
+**Learning:** `motion.button` components often strip default browser focus rings. If keyboard navigation is important, these focus states need to be explicitly redefined.
+**Action:** Always verify `focus-visible` states when using Framer Motion components as interactive elements, and add explicit utility classes like `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black` to restore them.
