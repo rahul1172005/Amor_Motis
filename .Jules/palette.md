@@ -1,0 +1,3 @@
+## 2024-04-16 - Framer Motion Focus Styles
+**Learning:** Framer Motion components (e.g., `<motion.button>`) in this project often lose default browser focus outlines due to custom styling/animations.
+**Action:** Always explicitly apply Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2`) to interactive Framer Motion components to ensure keyboard accessibility.
