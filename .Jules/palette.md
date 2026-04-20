@@ -1,0 +1,3 @@
+## 2024-04-20 - Stateful Icon Buttons Accessibility
+**Learning:** Icon-only buttons that toggle state (like mobile menus) need dynamic `aria-label` values (e.g., "Open menu" vs "Close menu") and `aria-expanded` properties to communicate their purpose and current state to screen readers correctly. Additionally, Framer Motion components strip default focus styles, requiring explicit Tailwind `focus-visible` classes.
+**Action:** Always verify that interactive `motion.button` elements have explicit focus styles and that toggle buttons communicate both their action and current state via ARIA attributes.
