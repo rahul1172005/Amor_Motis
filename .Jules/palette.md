@@ -1,0 +1,3 @@
+## 2026-04-23 - Framer Motion Icon-only Buttons A11y
+**Learning:** Icon-only `<motion.button>` components often lose default browser focus outlines and lack accessible names by default. Without explicit ARIA attributes and custom focus classes, these interactive elements become invisible to screen readers and difficult to navigate for keyboard-only users.
+**Action:** Always add `aria-label` (and `aria-expanded` for toggles) to icon-only buttons, and use Tailwind's `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2`) on all interactive `<motion.element>` components to ensure keyboard accessibility.
