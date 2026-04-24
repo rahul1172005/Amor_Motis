@@ -1,0 +1,3 @@
+## 2024-04-24 - Framer Motion Mobile Menu Accessibility
+**Learning:** Icon-only `<motion.button>` elements in Framer Motion lose default focus outlines, hindering keyboard navigation. Furthermore, without explicit ARIA labels and expansion states, mobile menus are inaccessible to screen readers.
+**Action:** Always explicitly apply `focus-visible` Tailwind utilities (`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-lg`) to interactive Framer Motion elements. Ensure toggle buttons use dynamic `aria-label`, `aria-expanded` attributes and link to `aria-controls` for their corresponding container (`id`).
