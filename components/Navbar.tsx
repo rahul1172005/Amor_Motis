@@ -65,6 +65,7 @@ const Navbar = () => {
 
                     {/* Mobile Menu Button */}
                     <motion.button
+                        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                         className="md:hidden p-2 relative z-30"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         whileHover={{ scale: 1.1, rotate: 2 }}
