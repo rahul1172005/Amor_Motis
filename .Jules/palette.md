@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility for Framer Motion Interactive Elements
+**Learning:** Framer Motion components (like `<motion.button>` and `<motion.a>`) often lack default focus rings or explicit accessibility attributes (like `aria-label`) out-of-the-box, especially when used for icon-only interactions.
+**Action:** Always verify that interactive `motion` elements have explicit `focus-visible` styles (e.g., `focus-visible:outline-none focus-visible:ring-2`) and appropriate `aria-*` attributes (like `aria-label` or `aria-expanded` for toggles) to ensure keyboard and screen reader accessibility.
