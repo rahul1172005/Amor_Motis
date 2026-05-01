@@ -1,0 +1,3 @@
+## 2024-02-14 - Framer Motion Mobile Menu Button Accessibility
+**Learning:** Framer Motion components (like `<motion.button>`) strip default focus rings, which creates severe keyboard accessibility issues for critical navigation controls (like the mobile hamburger menu). Additionally, icon-only buttons need robust ARIA labels.
+**Action:** Applied `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AA8D6F] rounded-md` alongside `aria-expanded` and dynamic `aria-label` to restore visual keyboard focus without ruining pointer UX.
