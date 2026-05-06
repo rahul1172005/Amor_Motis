@@ -30,7 +30,7 @@ const Navbar = () => {
                     {/* Logo */}
                     <motion.a
                         href="#home"
-                        className="text-2xl md:text-3xl font-bold tracking-tight text-[#AA8D6F] shrink-0 relative z-30 font-adieu"
+                        className="text-2xl md:text-3xl font-bold tracking-tight text-[#AA8D6F] shrink-0 relative z-30 font-adieu focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md px-2 py-1 -mx-2 -my-1"
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -44,7 +44,7 @@ const Navbar = () => {
                             <motion.a
                                 key={link.name}
                                 href={link.href}
-                                className="text-sm font-medium tracking-wide text-black hover:text-black/70 relative font-adieu"
+                                className="text-sm font-medium tracking-wide text-black hover:text-black/70 relative font-adieu focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md px-3 py-2 -mx-3 -my-2"
                                 whileHover={{
                                     scale: 1.08,
                                     y: -3,
@@ -65,8 +65,10 @@ const Navbar = () => {
 
                     {/* Mobile Menu Button */}
                     <motion.button
-                        className="md:hidden p-2 relative z-30"
+                        className="md:hidden p-2 relative z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-label="Toggle navigation menu"
+                        aria-expanded={isMobileMenuOpen}
                         whileHover={{ scale: 1.1, rotate: 2 }}
                         whileTap={{ scale: 0.9 }}
                         transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -90,7 +92,7 @@ const Navbar = () => {
                                     <motion.a
                                         key={link.name}
                                         href={link.href}
-                                        className="block text-xl font-medium text-black font-adieu"
+                                        className="block text-xl font-medium text-black font-adieu focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md px-4 py-2 -mx-4 -my-2"
                                         onClick={() => setIsMobileMenuOpen(false)}
                                         whileHover={{ x: 6, scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
