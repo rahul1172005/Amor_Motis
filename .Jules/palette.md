@@ -1,0 +1,3 @@
+## 2024-05-18 - Framer Motion Focus Outlines
+**Learning:** Framer Motion components (e.g., `<motion.button>`, `<motion.a>`) in this project can lose default focus outlines, making them inaccessible via keyboard. This often happens because they are wrappers around standard elements but the default browser styles might be overridden or not applied cleanly without explicitly stating them.
+**Action:** Always explicitly apply Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`) to interactive Framer Motion components to ensure they remain keyboard accessible.

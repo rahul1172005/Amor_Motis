@@ -67,10 +67,11 @@ const Footer = () => {
                         {/* Social Links */}
                         <div className="flex gap-4 mt-6">
                             <motion.a
+                                aria-label="Follow us on Instagram"
                                 href="https://www.instagram.com/boyd.ae"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-3 glass rounded-xl hover:bg-[var(--accent)] hover:text-white transition-all"
+                                className="p-3 glass rounded-xl hover:bg-[var(--accent)] hover:text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                                 whileHover={{ scale: 1.1, rotate: 5 }}
                                 whileTap={{ scale: 0.9 }}
                             >

@@ -13,11 +13,11 @@ const Hero = () => {
     const raf = useRef<number | null>(null);
 
     /* ---------------- HELPERS ---------------- */
-    const clamp = (v: number, min = 0, max = 1) =>
-        Math.min(Math.max(v, min), max);
+    const clamp = React.useCallback((v: number, min = 0, max = 1) =>
+        Math.min(Math.max(v, min), max), []);
 
     /* ---------------- PHYSICS LOOP ---------------- */
-    const startRAF = () => {
+    const startRAF = React.useCallback(() => {
         if (raf.current !== null) return;
 
         let lastTime = performance.now();
@@ -51,7 +51,7 @@ const Hero = () => {
         };
 
         raf.current = requestAnimationFrame(loop);
-    };
+    }, [clamp, progress]);
 
     /* ---------------- SCROLL CONTROL ---------------- */
     useEffect(() => {
@@ -95,7 +95,7 @@ const Hero = () => {
             window.removeEventListener("wheel", onWheel);
             if (raf.current) cancelAnimationFrame(raf.current);
         };
-    }, [progress]);
+    }, [progress, startRAF]);
 
     /* ---------------- RESPONSIVE STATE ---------------- */
     const [isMobile, setIsMobile] = React.useState(false);
