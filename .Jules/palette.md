@@ -1,0 +1,3 @@
+## 2026-05-12 - Framer Motion Focus Management
+**Learning:** Framer Motion components like `<motion.button>` often lose default focus outlines, making keyboard navigation difficult for visually impaired users. Additionally, Next.js builds can fail due to seemingly minor ESLint warnings (like unescaped quotes or missing useEffect dependencies).
+**Action:** Always explicitly apply Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`) to interactive `motion` elements. Always run `pnpm lint` and `pnpm build` locally and resolve all warnings before finalizing a PR, as Next.js treats warnings as errors during the build step.
