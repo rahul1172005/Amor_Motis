@@ -95,6 +95,7 @@ const Hero = () => {
             window.removeEventListener("wheel", onWheel);
             if (raf.current) cancelAnimationFrame(raf.current);
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [progress]);
 
     /* ---------------- RESPONSIVE STATE ---------------- */
