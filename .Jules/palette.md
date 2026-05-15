@@ -1,0 +1,3 @@
+## 2025-02-14 - Framer Motion Interactive Elements Accessibility
+**Learning:** Framer Motion components (like `<motion.button>`) often lose default focus outlines, which creates keyboard accessibility issues. Icon-only buttons also require explicit `aria-label`s for screen reader users.
+**Action:** Always apply explicit Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`) and proper ARIA labels (e.g., `aria-label`, `aria-expanded`) to interactive Framer Motion elements, ensuring they are fully accessible to keyboard and screen reader users.
