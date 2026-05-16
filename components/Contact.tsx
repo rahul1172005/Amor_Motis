@@ -72,7 +72,7 @@ const Contact = () => {
                         Get In <span className="gradient-text">Touch</span>
                     </h2>
                     <p className="text-lg text-[var(--secondary)] max-w-2xl mx-auto">
-                        Have any questions? Send us a message and we'll get back to you within 12 hours
+                        Have any questions? Send us a message and we&apos;ll get back to you within 12 hours
                     </p>
                 </motion.div>
 
@@ -112,7 +112,8 @@ const Contact = () => {
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={inView ? { opacity: 1, y: 0 } : {}}
                                     transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-                                    className="glass p-6 rounded-2xl flex items-center gap-4 hover:shadow-xl transition-all duration-300 group"
+                                    className="glass p-6 rounded-2xl flex items-center gap-4 hover:shadow-xl transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                                    aria-label={info.title}
                                     whileHover={{ scale: 1.02, x: 10 }}
                                 >
                                     <div className="p-4 bg-[var(--accent)] rounded-xl group-hover:scale-110 transition-transform">
@@ -140,7 +141,8 @@ const Contact = () => {
                                     href="https://www.instagram.com/boyd.ae"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="p-4 glass rounded-xl hover:bg-[var(--accent)] hover:text-white transition-all"
+                                    className="p-4 glass rounded-xl hover:bg-[var(--accent)] hover:text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                                    aria-label="Instagram profile"
                                     whileHover={{ scale: 1.1, rotate: 5 }}
                                     whileTap={{ scale: 0.9 }}
                                 >
@@ -168,7 +170,7 @@ const Contact = () => {
                                 </div>
                                 <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
                                 <p className="text-[var(--secondary)]">
-                                    We'll get back to you within 12 hours
+                                    We&apos;ll get back to you within 12 hours
                                 </p>
                             </motion.div>
                         ) : (
