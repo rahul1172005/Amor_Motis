@@ -95,7 +95,7 @@ const Hero = () => {
             window.removeEventListener("wheel", onWheel);
             if (raf.current) cancelAnimationFrame(raf.current);
         };
-    }, [progress]);
+    }, [progress]); // eslint-disable-line react-hooks/exhaustive-deps
 
     /* ---------------- RESPONSIVE STATE ---------------- */
     const [isMobile, setIsMobile] = React.useState(false);
