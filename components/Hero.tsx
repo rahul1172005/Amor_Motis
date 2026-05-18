@@ -1,8 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useCallback } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import Image from "next/image";
+
+/* ---------------- HELPERS ---------------- */
+const clamp = (v: number, min = 0, max = 1) =>
+    Math.min(Math.max(v, min), max);
 
 const Hero = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -12,12 +16,8 @@ const Hero = () => {
     const velocity = useRef(0);
     const raf = useRef<number | null>(null);
 
-    /* ---------------- HELPERS ---------------- */
-    const clamp = (v: number, min = 0, max = 1) =>
-        Math.min(Math.max(v, min), max);
-
     /* ---------------- PHYSICS LOOP ---------------- */
-    const startRAF = () => {
+    const startRAF = useCallback(() => {
         if (raf.current !== null) return;
 
         let lastTime = performance.now();
@@ -51,7 +51,7 @@ const Hero = () => {
         };
 
         raf.current = requestAnimationFrame(loop);
-    };
+    }, [progress]);
 
     /* ---------------- SCROLL CONTROL ---------------- */
     useEffect(() => {
@@ -95,7 +95,7 @@ const Hero = () => {
             window.removeEventListener("wheel", onWheel);
             if (raf.current) cancelAnimationFrame(raf.current);
         };
-    }, [progress]);
+    }, [progress, startRAF]);
 
     /* ---------------- RESPONSIVE STATE ---------------- */
     const [isMobile, setIsMobile] = React.useState(false);
