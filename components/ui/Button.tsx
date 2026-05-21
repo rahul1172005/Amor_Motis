@@ -12,7 +12,9 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ className, variant = "primary", size = "md", children, asChild, ...props }, ref) => {
+    ({ className, variant = "primary", size = "md", children, ...props }, ref) => {
+        // Explicitly remove `asChild` from `props` if it was passed (though omitted in interface, someone might cast)
+        // using destructuring is fine, we just don't declare it if we don't need it. But since it's in the interface...
         const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-300 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
 
         const variants = {

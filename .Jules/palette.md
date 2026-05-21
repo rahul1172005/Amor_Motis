@@ -1,0 +1,3 @@
+## 2024-05-21 - Framer Motion Keyboard Accessibility
+**Learning:** Framer Motion components (e.g., `<motion.button>`) strip or lose native default focus outlines. This breaks keyboard accessibility because users cannot tell when the element has focus.
+**Action:** Always explicitly apply Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`) to Framer Motion interactive elements to ensure clear keyboard focus states using the project's design tokens.
