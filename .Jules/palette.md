@@ -1,0 +1,3 @@
+## 2024-05-23 - Focus States for Framer Motion Icon Buttons
+**Learning:** Framer Motion components (`<motion.button>`, `<motion.a>`) used as icon-only buttons or links (like mobile menus and social icons) often lose their default focus outlines, making keyboard navigation difficult to track.
+**Action:** Always explicitly apply `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]` and an `aria-label` to these interactive elements to ensure accessibility without compromising the design.
