@@ -1,0 +1,3 @@
+## 2024-05-25 - Framer Motion Keyboard Accessibility
+**Learning:** Icon-only `<motion.button>` elements (like mobile menu toggles) inherently lack default browser focus outlines and context for screen readers when animated. This creates a severe accessibility barrier for keyboard and assistive technology users navigating the navigation bar.
+**Action:** Always explicitly define Tailwind `focus-visible` utility classes (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`) and dynamic `aria-label`/`aria-expanded` attributes on Framer Motion interactive elements, particularly icon-only buttons.

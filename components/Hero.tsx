@@ -16,45 +16,45 @@ const Hero = () => {
     const clamp = (v: number, min = 0, max = 1) =>
         Math.min(Math.max(v, min), max);
 
-    /* ---------------- PHYSICS LOOP ---------------- */
-    const startRAF = () => {
-        if (raf.current !== null) return;
+    /* ---------------- SCROLL CONTROL ---------------- */
+    useEffect(() => {
+        /* ---------------- PHYSICS LOOP ---------------- */
+        const startRAF = () => {
+            if (raf.current !== null) return;
 
-        let lastTime = performance.now();
+            let lastTime = performance.now();
 
-        const loop = (time: number) => {
-            const deltaTime = Math.min((time - lastTime) / 16.67, 2);
-            lastTime = time;
+            const loop = (time: number) => {
+                const deltaTime = Math.min((time - lastTime) / 16.67, 2);
+                lastTime = time;
 
-            let p = progress.get();
-            let v = velocity.current;
+                let p = progress.get();
+                let v = velocity.current;
 
-            p += v * deltaTime;
+                p += v * deltaTime;
 
-            if ((p <= 0 && v < 0) || (p >= 1 && v > 0)) {
-                v *= 0.4;
-            }
+                if ((p <= 0 && v < 0) || (p >= 1 && v > 0)) {
+                    v *= 0.4;
+                }
 
-            p = clamp(p);
-            v *= Math.pow(0.92, deltaTime);
+                p = clamp(p);
+                v *= Math.pow(0.92, deltaTime);
 
-            progress.set(p);
-            velocity.current = v;
+                progress.set(p);
+                velocity.current = v;
 
-            if (Math.abs(v) < 0.00002) {
-                velocity.current = 0;
-                raf.current = null;
-                return;
-            }
+                if (Math.abs(v) < 0.00002) {
+                    velocity.current = 0;
+                    raf.current = null;
+                    return;
+                }
+
+                raf.current = requestAnimationFrame(loop);
+            };
 
             raf.current = requestAnimationFrame(loop);
         };
 
-        raf.current = requestAnimationFrame(loop);
-    };
-
-    /* ---------------- SCROLL CONTROL ---------------- */
-    useEffect(() => {
         const lockScroll = () => {
             document.body.style.overflow = "hidden";
         };
