@@ -1,0 +1,3 @@
+## 2026-05-27 - Framer Motion Icon Buttons A11y
+**Learning:** Icon-only `<motion.button>` components built with Framer Motion lose default focus outlines in some implementations, making keyboard navigation difficult to track. Additionally, screen readers need explicit `aria-label` and `aria-expanded` attributes on these components to communicate their purpose and state.
+**Action:** Always apply Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg`) to interactive Framer Motion elements to ensure keyboard accessibility. Also, always ensure proper ARIA attributes like `aria-label`, `aria-expanded`, and `aria-controls` are present on icon-only toggle buttons.
