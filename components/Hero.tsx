@@ -95,6 +95,10 @@ const Hero = () => {
             window.removeEventListener("wheel", onWheel);
             if (raf.current) cancelAnimationFrame(raf.current);
         };
+        // We intentionally do not include startRAF in the dependency array
+        // because it is a stable function that doesn't capture component state
+        // other than refs and motion values.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [progress]);
 
     /* ---------------- RESPONSIVE STATE ---------------- */

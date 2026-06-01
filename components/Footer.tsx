@@ -70,7 +70,8 @@ const Footer = () => {
                                 href="https://www.instagram.com/boyd.ae"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-3 glass rounded-xl hover:bg-[var(--accent)] hover:text-white transition-all"
+                                aria-label="Follow us on Instagram"
+                                className="p-3 glass rounded-xl hover:bg-[var(--accent)] hover:text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                                 whileHover={{ scale: 1.1, rotate: 5 }}
                                 whileTap={{ scale: 0.9 }}
                             >

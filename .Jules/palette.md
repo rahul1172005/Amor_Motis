@@ -1,0 +1,3 @@
+## 2024-03-24 - Framer Motion & Icon-Only Links Keyboard Accessibility
+**Learning:** Framer Motion components (`motion.button`, `motion.a`) intentionally strip default focus outlines. Icon-only interactive elements in this design system often miss both screen reader labels and keyboard focus indicators.
+**Action:** Always explicitly apply Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`) and `aria-label` to Framer Motion interactive components, especially icon-only ones, to ensure keyboard navigation remains visibly accessible.
