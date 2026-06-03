@@ -95,7 +95,7 @@ const Hero = () => {
             window.removeEventListener("wheel", onWheel);
             if (raf.current) cancelAnimationFrame(raf.current);
         };
-    }, [progress]);
+    }, [progress, startRAF]);
 
     /* ---------------- RESPONSIVE STATE ---------------- */
     const [isMobile, setIsMobile] = React.useState(false);
