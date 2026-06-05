@@ -1,0 +1,3 @@
+## 2026-06-05 - Framer Motion Icon Buttons Keyboard Accessibility
+**Learning:** Icon-only `<motion.button>` components created with Framer Motion frequently lack default focus outlines and accessible names, rendering them invisible to screen readers and difficult to interact with via keyboard navigation.
+**Action:** Always explicitly apply Tailwind `focus-visible` utility classes (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg`) and an `aria-label` to any icon-only `<motion.button>` to ensure keyboard accessibility and screen reader support.
