@@ -65,7 +65,10 @@ const Navbar = () => {
 
                     {/* Mobile Menu Button */}
                     <motion.button
-                        className="md:hidden p-2 relative z-30"
+                        aria-expanded={isMobileMenuOpen}
+                        aria-controls="mobile-menu"
+                        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                        className="md:hidden p-2 relative z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         whileHover={{ scale: 1.1, rotate: 2 }}
                         whileTap={{ scale: 0.9 }}
@@ -83,6 +86,7 @@ const Navbar = () => {
                             animate={{ opacity: 1, height: "auto", y: 0 }}
                             exit={{ opacity: 0, height: 0, y: -10 }}
                             transition={{ duration: 0.3, ease: "easeOut" }}
+                            id="mobile-menu"
                             className="md:hidden overflow-hidden bg-[#F6EBEB]"
                         >
                             <div className="pt-8 pb-4 space-y-6">
