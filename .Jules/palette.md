@@ -1,0 +1,3 @@
+## 2024-06-16 - Next.js Build Strictness & Component Props Extraction
+**Learning:** Next.js `pnpm build` is strictly configured to fail on minor ESLint warnings (like unescaped quotes or unused vars). Furthermore, when suppressing unused variable warnings for destructured props in components that spread `...props` (e.g., Radix UI's `asChild` in `<Button>`), simply removing the destructured prop causes it to spread to the DOM, breaking React.
+**Action:** When performing even simple micro-UX changes, always run `pnpm lint` and `pnpm build` and resolve all warnings. To safely ignore unused props that shouldn't spread to the DOM, alias them (e.g., `asChild: _asChild`) and explicitly mark them as ignored using `void _asChild;`.
