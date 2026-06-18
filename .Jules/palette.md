@@ -1,0 +1,1 @@
+## 2024-05-15 - Missing ARIA Labels on Icon Links\n**Learning:** Icon-only links and buttons in this project (like Instagram icons) often lack ARIA labels, making them inaccessible to screen readers.\n**Action:** Add `aria-label` attributes to these elements.
