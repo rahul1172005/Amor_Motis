@@ -44,7 +44,7 @@ const Navbar = () => {
                             <motion.a
                                 key={link.name}
                                 href={link.href}
-                                className="text-sm font-medium tracking-wide text-black hover:text-black/70 relative font-adieu"
+                                className="text-sm font-medium tracking-wide text-black hover:text-black/70 relative font-adieu focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                                 whileHover={{
                                     scale: 1.08,
                                     y: -3,
@@ -65,7 +65,8 @@ const Navbar = () => {
 
                     {/* Mobile Menu Button */}
                     <motion.button
-                        className="md:hidden p-2 relative z-30"
+                        aria-label="Toggle mobile menu"
+                        className="md:hidden p-2 relative z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         whileHover={{ scale: 1.1, rotate: 2 }}
                         whileTap={{ scale: 0.9 }}
