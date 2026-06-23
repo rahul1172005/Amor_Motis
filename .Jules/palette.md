@@ -1,0 +1,3 @@
+## 2025-02-14 - Accessible Framer Motion Icon Buttons
+**Learning:** Framer Motion components (e.g., `<motion.button>`) with icons often lack default ARIA labels and focus outlines, making them inaccessible to screen readers and keyboard users. Programmatic `.focus()` can also fail to trigger `focus-visible` styling without simulated keyboard events (like 'Tab').
+**Action:** Always explicitly add `aria-label` and `aria-expanded` attributes to dynamic icon buttons. Explicitly apply Tailwind `focus-visible` utilities (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg`) to ensure keyboard accessibility.
