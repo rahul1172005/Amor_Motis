@@ -1,0 +1,3 @@
+## 2024-07-02 - Mobile Menu Button Accessibility
+**Learning:** In Framer Motion `<motion.button>` components, `asChild` props that are destructured but unused must be explicitly voided (e.g. `void _asChild`) to prevent them from spreading to the underlying DOM node and causing React errors.
+**Action:** When cleaning up unused destructured props in wrapped Framer Motion components, avoid deleting the prop if it needs to be intercepted; instead, alias it and explicitly ignore it in the function body.
