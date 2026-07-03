@@ -12,7 +12,8 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ className, variant = "primary", size = "md", children, asChild, ...props }, ref) => {
+    ({ className, variant = "primary", size = "md", children, asChild: _asChild, ...props }, ref) => {
+        void _asChild;
         const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-300 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
 
         const variants = {
