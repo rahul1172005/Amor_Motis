@@ -1,0 +1,3 @@
+## 2024-07-06 - Framer Motion Mobile Navigation Buttons Lose Focus Rings
+**Learning:** `motion.button` components used as hamburger menu toggles in this app strip default browser focus rings, leaving keyboard-only users without visual feedback on where focus is currently placed during navigation on mobile layouts.
+**Action:** Always manually apply explicit `focus-visible` classes (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`) and appropriate `aria-*` attributes (label, expanded, controls) to ensure accessibility guidelines are met for icon-only motion buttons.
